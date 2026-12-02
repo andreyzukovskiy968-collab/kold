@@ -190,10 +190,6 @@
 
   function overlaysHTML() {
     return '' +
-      '<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="spray" x="-20%" y="-30%" width="140%" height="160%">' +
-        '<feTurbulence type="fractalNoise" baseFrequency="0.75" numOctaves="2" seed="7" result="n"/>' +
-        '<feDisplacementMap in="SourceGraphic" in2="n" scale="7" xChannelSelector="R" yChannelSelector="G" result="d"/>' +
-        '<feGaussianBlur in="d" stdDeviation="0.5"/></filter></svg>' +
       '<div class="drawer-scrim" data-close-cart></div>' +
       '<aside class="drawer" id="cart" role="dialog" aria-modal="true" aria-label="Cart" inert>' +
         '<div class="drawer-head"><h2 class="display drawer-title">Cart <span class="mono" data-cart-num>(0)</span></h2>' +
@@ -475,7 +471,7 @@
     var canvas = document.getElementById('snow');
     if (!canvas || reduced) { if (canvas) canvas.remove(); return; }
     var ctx = canvas.getContext('2d');
-    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var dpr = 1;
     var W = 0, H = 0, flakes = [];
     var MAX = window.innerWidth < 700 ? 70 : 150;
     function resize() {
